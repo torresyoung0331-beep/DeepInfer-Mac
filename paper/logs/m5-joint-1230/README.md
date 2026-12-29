@@ -1,6 +1,11 @@
 # 两个 M5 开关能否一起用
 
-本分支仅供复现 [#78](https://github.com/haoruilee/DeepInfer-Mac/pull/78) 和 [#80](https://github.com/haoruilee/DeepInfer-Mac/pull/80) 的组合效果。两份 PR 仍可独立采用。以 `13205ab` 为共同基线，无冲突合并 `c0814fc` 和 `e88e8cf`。合并后的模型文件未再改动。
+本分支仅供复现 [#78](https://github.com/haoruilee/DeepInfer-Mac/pull/78) 和 [#80](https://github.com/haoruilee/DeepInfer-Mac/pull/80) 的组合效果。两份 PR 仍可独立采用。共同基线为 `13205ab`。
+
+- [长对话生成与缓存复用](stream/README.md)使用当前两个提交 `c0814fc` 和 `53e5e78`。在 MLX 0.32.4 和 0.33.0 上，两种 KV 存储、两种长输入、四种开关组合的生成词元、logits 和有序 Top-512 编号均与各自原版一致。权重由项目测试工具随机生成。
+- 下文是[首次联合回放](https://github.com/torresyoung0331-beep/DeepInfer-Mac/tree/040e34dc82f377bdaa879699ac41c70e4bb3fa0a/paper/logs/m5-joint-1230)的记录，使用 `c0814fc` 和较早的 `e88e8cf`。如要复现下方计时，请使用链接对应的 `040e34d` 版本。
+
+## 首次联合回放
 
 基础款 Apple M5，16 GiB，macOS 27.2.1，MLX 0.33.0，Python 3.14.5，NumPy 2.6.0。测量对象是公开的 Layer 2 捕获上每次两行的完整 `run_flash_indexer` 调用，含布局检查、同步、选择和求值。结果不代表全模型吞吐或系统内存。
 
