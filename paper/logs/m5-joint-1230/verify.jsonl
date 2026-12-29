@@ -1,0 +1,4 @@
+{"capture": "m4-layer2-262144.npz", "rows": 256, "batches": 128, "configs": ["base", "selector", "scorer", "both"], "bf16_equal_per_mode": 33570944, "ordered_equal_per_mode": 131072}
+{"capture": "m4-layer2-393216.npz", "rows": 256, "batches": 128, "configs": ["base", "selector", "scorer", "both"], "bf16_equal_per_mode": 50348160, "ordered_equal_per_mode": 131072}
+{"capture": "m4-layer2-524288.npz", "rows": 256, "batches": 128, "configs": ["base", "selector", "scorer", "both"], "bf16_equal_per_mode": 67125376, "ordered_equal_per_mode": 131072}
+{"capture": "m4-layer2-393216-coherent16.npz", "rows": 16, "batches": 8, "configs": ["base", "selector", "scorer", "both"], "bf16_equal_per_mode": 3146170, "ordered_equal_per_mode": 8192}
